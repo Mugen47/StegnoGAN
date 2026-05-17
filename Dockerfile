@@ -31,4 +31,4 @@ COPY --from=frontend-builder /app/frontend/build ./frontend-build
 EXPOSE 7860
 
 # Start both the Flask API and the frontend wrapper
-CMD python backend/app.py & serve -s frontend-build -l 7860
+CMD ["python", "backend/app.py"]
