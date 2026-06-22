@@ -3,10 +3,6 @@ import axios from 'axios';
 import { useDropzone } from 'react-dropzone';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
-import { 
-  AreaChart, Area, ResponsiveContainer, Tooltip, XAxis, 
-  LineChart, Line, BarChart, Bar, Cell 
-} from 'recharts';
 import { Upload, Lock, Loader2, Download, Zap, Activity, ShieldCheck, ShieldAlert } from 'lucide-react';
 
 const Encoder = () => {
@@ -15,15 +11,6 @@ const Encoder = () => {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
-
-  // Simulation data for GAN Training Losses
-  const trainingLogs = [
-    { epoch: 'E1', gen: 0.82, disc: 0.15, dist: 0.12 },
-    { epoch: 'E2', gen: 0.65, disc: 0.28, dist: 0.08 },
-    { epoch: 'E3', gen: 0.42, disc: 0.45, dist: 0.05 },
-    { epoch: 'E4', gen: 0.28, disc: 0.52, dist: 0.03 },
-    { epoch: 'E5', gen: 0.21, disc: 0.58, dist: 0.02 },
-  ];
 
   const onDrop = useCallback(acceptedFiles => {
     const selectedFile = acceptedFiles[0];
@@ -141,18 +128,6 @@ const Encoder = () => {
                   <p className="text-[9px] font-black text-slate-500 dark:text-rose-400 uppercase">Distort</p>
                   <p className="text-lg font-black text-slate-900 dark:text-white">0.021</p>
                 </div>
-              </div>
-
-              {/* Loss Convergence Graph */}
-              <div className="h-40 bg-slate-900/5 dark:bg-slate-950/50 rounded-2xl p-4 border border-slate-300 dark:border-slate-800">
-                <p className="text-[10px] font-black text-slate-400 uppercase mb-2 tracking-widest">Neural Convergence Map</p>
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={trainingLogs}>
-                    <Tooltip contentStyle={{ background: '#1e293b', border: 'none', borderRadius: '10px', color: '#fff' }} />
-                    <Line type="monotone" dataKey="gen" stroke="#22d3ee" strokeWidth={3} dot={false} />
-                    <Line type="monotone" dataKey="dist" stroke="#f43f5e" strokeWidth={3} dot={false} />
-                  </LineChart>
-                </ResponsiveContainer>
               </div>
 
               {/* PSNR/SSIM Metrics */}
