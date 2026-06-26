@@ -3,7 +3,6 @@ import axios from 'axios';
 import { useDropzone } from 'react-dropzone';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
-import { BarChart, Bar, ResponsiveContainer, XAxis, Tooltip, Cell } from 'recharts';
 import { Upload, Unlock, Loader2, Copy, Check, ShieldCheck, Activity, Cpu } from 'lucide-react';
 
 const Decoder = () => {
@@ -12,14 +11,6 @@ const Decoder = () => {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [copied, setCopied] = useState(false);
-
-  // Recovery Analytics Simulation
-  const recoveryStats = [
-    { name: 'Layer 1', accuracy: 72 },
-    { name: 'Layer 2', accuracy: 85 },
-    { name: 'Layer 3', accuracy: 94 },
-    { name: 'Output', accuracy: 100 },
-  ];
 
   const onDrop = useCallback(acceptedFiles => {
     const selectedFile = acceptedFiles[0];
@@ -140,22 +131,6 @@ const Decoder = () => {
                 <div className="bg-slate-200/50 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-300 dark:border-slate-800 flex justify-between items-center shadow-xl">
                   <p className="text-[11px] font-black text-slate-900 dark:text-cyan-400 uppercase tracking-widest">GAN Confidence Score</p>
                   <p className="text-3xl font-black text-slate-900 dark:text-white">{result.confidence}</p>
-                </div>
-
-                {/* Accuracy Chart */}
-                <div className="h-56 bg-slate-200/30 dark:bg-slate-950/50 rounded-[2rem] p-6 border border-slate-300 dark:border-slate-800">
-                  <p className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase mb-4 text-center tracking-widest">Neural Feature Curve</p>
-                  <ResponsiveContainer width="100%" height="80%">
-                    <BarChart data={recoveryStats}>
-                      <Bar dataKey="accuracy" radius={[8, 8, 0, 0]}>
-                        {recoveryStats.map((entry, index) => (
-                          <Cell key={index} fill="#8b5cf6" opacity={0.4 + (index * 0.15)} />
-                        ))}
-                      </Bar>
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} fontSize={10} stroke="#888" />
-                      <Tooltip cursor={{fill: 'transparent'}} contentStyle={{background: '#1e293b', border: 'none', borderRadius: '15px'}} />
-                    </BarChart>
-                  </ResponsiveContainer>
                 </div>
               </div>
 
